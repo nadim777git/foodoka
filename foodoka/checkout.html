@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Checkout</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>💳 Checkout</h1>
+  <a href="cart.html">Back</a>
+</header>
+
+<div class="checkout-container">
+
+  <h2>Delivery Details</h2>
+
+  <input type="text" id="name" placeholder="Your Name">
+  <input type="text" id="address" placeholder="Address">
+
+  <h2>Payment Method</h2>
+
+  <div class="payment-options">
+
+  <label class="pay-card">
+    <input type="radio" name="pay" value="UPI" checked>
+    <span>UPI</span>
+  </label>
+
+  <label class="pay-card">
+    <input type="radio" name="pay" value="Card">
+    <span>Card</span>
+  </label>
+
+  <label class="pay-card">
+    <input type="radio" name="pay" value="Cash">
+    <span>Cash on Delivery</span>
+  </label>
+
+</div>
+
+  <button onclick="placeOrder()">Place Order</button>
+
+  <h3 id="msg"></h3>
+
+</div>
+
+<script>
+function placeOrder() {
+  const name = document.getElementById("name").value;
+  const address = document.getElementById("address").value;
+  const payment = document.querySelector('input[name="pay"]:checked').value;
+
+  if (!name || !address) {
+    alert("Please fill all details");
+    return;
+  }
+
+  document.getElementById("msg").innerText =
+    "✅ Order placed successfully via " + payment;
+
+  localStorage.removeItem("cart");
+}
+</script>
+
+</body>
+</html>

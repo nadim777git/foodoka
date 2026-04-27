@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🛒 Your Order</h1>
+  <a href="index.html">Back</a>
+</header>
+
+<div id="cart"></div>
+<h2 id="total"></h2>
+<a href="checkout.html">
+  <button style="display:block;margin:20px auto;">Proceed to Checkout</button>
+</a>
+
+<script src="menu.js"></script>
+
+<script>
+const cartData = JSON.parse(localStorage.getItem("cart")) || [];
+const cartDiv = document.getElementById("cart");
+
+let total = 0;
+
+if (cartData.length === 0) {
+  cartDiv.innerHTML = "<p style='text-align:center'>Cart is empty</p>";
+}
+
+cartData.forEach(item => {
+  const food = menu.find(f => f.id === item.id);
+
+  if (!food) return;
+
+  total += food.price * item.qty;
+
+  const div = document.createElement("div");
+  div.classList.add("cart-item");
+
+  div.innerHTML = `
+    <h3>${food.name}</h3>
+    <p>₹${food.price} x ${item.qty}</p>
+  `;
+
+  cartDiv.appendChild(div);
+});
+
+document.getElementById("total").innerText = "Total: ₹" + total;
+</script>
+
+</body>
+</html>
